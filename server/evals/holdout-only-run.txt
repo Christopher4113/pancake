@@ -1,0 +1,21 @@
+holdout / evidence
+  person   right 4  wrong 2  missed 3  review 3  precision 67%  recall 44%
+  company  right 11  wrong 0  missed 1  review 3  precision 100%  recall 85%
+    person review: 305 Amelia Finch | 321 Amelia Stroud | Same email address, but the names are different | Really the same person
+    person missed: 306 Jonas Hruby | 315 Jonas Hruby |  | Really the same person
+    person review: 308 Diane Whitlock | 313 D. Whitlock | This fits more than one person | Really the same person
+    person wrong: 310 bookkeeping@alderlane.example | 326 Petra Vogel | Same email address | One of these records is not a person
+    person wrong: 311 Wei Zhang | 316 Wei Zhang | The names fit, and both are at calderonsystems.example | Really two people
+    person review: 313 D. Whitlock | 327 Derek Whitlock | This fits more than one person | Really two people
+    person missed: 314 Peggy Doyle | 325 Margaret Doyle |  | Really the same person
+    person missed: 318 Ελένη Παππά | 323 Eleni Pappa |  | Really the same person
+    company review: 301 Cass Whelan | 309 Theo Lund | One website, but the names look like separate branches | Really two companies
+    company review: 302 Meridian Ltd | 303 Noor Rahman | More than one company has this name | Really two companies
+    company review: 302 Meridian Ltd | 322 Noor Rahman | More than one company has this name | Really the same company
+    company missed: 306 Jonas Hruby | 315 Jonas Hruby | Same web domain, uk.ostravacycles.example | Really the same company
+holdout / name
+  person   right 1  wrong 2  missed 8  review 0  precision 33%  recall 11%
+  company  right 11  wrong 2  missed 2  review 0  precision 85%  recall 85%
+holdout / email
+  person   right 2  wrong 1  missed 7  review 0  precision 67%  recall 22%
+  company  right 6  wrong 4  missed 7  review 0  precision 60%  recall 46%

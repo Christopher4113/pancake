@@ -1,0 +1,5 @@
+handoff.md
+node_modules/
+dist/
+server/data/state.json*
+*.tsbuildinfo

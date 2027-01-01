@@ -1,0 +1,20 @@
+fresh / evidence
+  person   right 4  wrong 0  missed 4  review 5  precision 100%  recall 36%
+  company  right 16  wrong 1  missed 1  review 0  precision 94%  recall 94%
+    person missed: 205 Katrin Holmgern | 206 Katrin Holmgren |  | Really the same person
+    person missed: 208 Dmitri Volkov | 226 Дмитрий Волков |  | Really the same person
+    person review: 209 Samantha Blake | 222 Sam | This fits more than one person | Really the same person
+    person missed: 211 Chidi Okafor | 228 Okafor, Chidi |  | Really the same person
+    person review: 212 John Smith | 217 John Smith | Same name at one company, but two different email addresses | Really two people
+    person missed: 214 lucia.moretti@veldtworks.example | 223 Lucia Moretti |  | Really the same person
+    person review: 215 Tobias Wren | 220 Tobias Wren | Only the name and a past employer link these two | Really the same person
+    person review: 218 Samuel Ortega | 222 Sam | This fits more than one person | Really two people
+    person review: 221 Helena Brandt | 229 Helena Brandt | Same name at one company, but two different email addresses | Really the same person
+    company missed: 201 Yusuf Demir | 210 Yusuf Demir | Same web domain, belmorafoods.test | Really the same company
+    company wrong: 216 Holly Marsh | 227 Ravi Menon | Same web domain, crumbandco.example | Really two companies
+fresh / name
+  person   right 3  wrong 1  missed 8  review 0  precision 75%  recall 27%
+  company  right 13  wrong 0  missed 4  review 0  precision 100%  recall 76%
+fresh / email
+  person   right 2  wrong 0  missed 9  review 0  precision 100%  recall 18%
+  company  right 5  wrong 1  missed 12  review 0  precision 83%  recall 29%

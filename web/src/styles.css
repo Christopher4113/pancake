@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/instrument-sans/standard.css";
+
+:root {
+  color-scheme: dark;
+  --background: #0d1117;  --foreground: #f0f6fc;   --card: #161b22;     --popover: #1c2128;
+  --primary: #f0f6fc;     --primary-foreground: #171b21;
+  --secondary: #212830;   --muted: #212830;        --muted-foreground: #a5abb3;
+  --accent: #262c36;      --border: #3d444d;       --input: #6e7681;    --ring: #58a6ff;
+  --destructive: #ff7b9c; --sidebar: #11161d;      --sidebar-border: #3d444d;
+  --good: #b8e2ae;        --good-soft: rgb(184 226 174 / .09);
+  --warn: #d8b14f;        --warn-soft: rgb(216 177 79 / .12);
+  --bad: #ec7ba0;         --bad-soft: rgb(236 123 160 / .12);
+  --info: #80aef9;        --purple: #9f88e9;       --plum-panel: #2d1b24;
+}
+
+.site {
+  color-scheme: light;
+  --bg: #fbf6f1;      --card: #fffbf6;    --ink: #2c002a;     --ink-soft: #6c4b65;
+  --line: #ddcfcd;    --peach: #f8e5d4;   --on-ink: #fff7ec;  --lilac: #efddf1;
+  --sky: #d9e9ff;     --butter: #ffe9d1;  --mint: #ceead5;    --rose: #ffd9da;
+  --green: #0b6b43;   --blue: #4660e7;    --ring: #4660e7;
+  background: var(--bg);
+  color: var(--ink);
+}
+html:has(.site) { background: #fbf6f1; }
+
+@theme inline {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-heading: "Instrument Sans Variable", "Geist Variable", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-info: var(--info);
+  --color-info-soft: rgb(128 174 249 / .12);
+  --color-purple: var(--purple);
+  --color-purple-soft: rgb(159 136 233 / .14);
+  --color-plum-panel: var(--plum-panel);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-on-ink: var(--on-ink);
+  --color-lilac: var(--lilac);
+  --color-green: var(--green);
+}
+
+@layer base {
+  html { background: var(--background); }
+  body { @apply font-sans text-[13px] leading-5 text-foreground antialiased; }
+  h1, h2, h3 { @apply font-heading; text-wrap: balance; }
+  button:not(:disabled), [role="option"], [role="tab"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
+@utility small-label { @apply text-[11px] leading-4 font-medium uppercase tracking-[.02em] text-muted-foreground; }
+@utility caption { @apply text-[12.5px] leading-5 text-muted-foreground; }
+
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .3; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
