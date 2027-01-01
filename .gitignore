@@ -3,3 +3,5 @@ node_modules/
 dist/
 server/data/state.json*
 *.tsbuildinfo
+demo/takes/
+demo/review/

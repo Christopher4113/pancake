@@ -1,0 +1,155 @@
+schema_version = 1
+id = "match-check"
+url = "http://localhost:5173/"
+size = "1280x720@1.5"
+
+[caption]
+min_seconds = 2
+margin = 0.02
+background = "#2c002a"
+foreground = "#fff7ec"
+
+[[setup]]
+type = "wait"
+target = {css = "h1"}
+timeout = 30000
+
+[[beat]]
+id = "home"
+purpose = "Says what the product is"
+caption = "A test for matching people and companies"
+sub = "Made-up HubSpot, Stripe, PostHog and enrichment records"
+hold = 3
+[[beat.expect]]
+type = "text"
+target = {css = "h1"}
+contains = "Who is who in your data?"
+
+[[beat]]
+id = "outcomes"
+purpose = "The three outcomes, each with a real case"
+caption = "The worst mistake is joining two people"
+hold = 3
+[[beat.action]]
+type = "scroll"
+dy = 420
+
+[[beat]]
+id = "email-only"
+purpose = "A simple matcher makes wrong merges"
+caption = "Matching on email alone goes wrong fast"
+hold = 3
+[[beat.action]]
+type = "click"
+target = {css = "header a", text = "Run the test"}
+[[beat.action]]
+type = "click"
+target = {role = "combobox", name = "Matcher"}
+[[beat.action]]
+type = "click"
+target = {role = "option", name = "Email only"}
+[[beat.expect]]
+type = "text"
+target = {css = "main h2"}
+contains = "12 wrong merges"
+
+[[beat]]
+id = "holdout"
+purpose = "The author's own matcher on unseen data, failures included"
+caption = "On unseen records, my own matcher still gets 2 wrong"
+sub = "Scored once, never tuned"
+hold = 3.5
+[[beat.action]]
+type = "click"
+target = {role = "combobox", name = "Matcher"}
+[[beat.action]]
+type = "click"
+target = {role = "option", name = "Evidence"}
+[[beat.action]]
+type = "click"
+target = {role = "combobox", name = "Records"}
+[[beat.action]]
+type = "click"
+target = {role = "option", name = "Holdout (11 cases)"}
+[[beat.expect]]
+type = "text"
+target = {css = "main h2"}
+contains = "2 wrong merges"
+
+[[beat]]
+id = "agents"
+purpose = "An agent connects with one address"
+caption = "Any MCP agent can connect and take the test"
+sub = "It gets the records, never the answers"
+hold = 3
+[[beat.action]]
+type = "click"
+target = {css = "aside nav a[href='/agents']"}
+[[beat.expect]]
+type = "visible"
+target = {css = "pre", text = "http://localhost:8788/mcp"}
+
+[[beat]]
+id = "agent-result"
+purpose = "The result Cursor really sent in"
+caption = "I gave it to Cursor. It made 1 wrong merge"
+hold = 2.5
+[[beat.action]]
+type = "scroll"
+dy = 900
+[[beat.action]]
+type = "click"
+target = {css = "a[href^='/agents/results/']"}
+[[beat.expect]]
+type = "text"
+target = {css = "main h2"}
+contains = "1 wrong merge"
+
+[[beat]]
+id = "alex"
+purpose = "Shows the wrong merge itself"
+caption = "One work address, two people, joined into one"
+hold = 4.5
+[[beat.action]]
+type = "click"
+target = {role = "button", name = "Wrong merge 1"}
+[[beat.action]]
+type = "scroll"
+dy = 420
+[[beat.expect]]
+type = "visible"
+target = {css = "main li span", text = "Really two people"}
+
+[[beat]]
+id = "yours"
+purpose = "Anyone can score their own matcher"
+caption = "Bring your own matcher's answers"
+sub = "Download the records, match them, upload a CSV"
+hold = 2
+[[beat.action]]
+type = "click"
+target = {css = "aside nav a[href='/your-results']"}
+[[beat.action]]
+type = "scroll"
+dy = 300
+[[beat.action]]
+type = "upload"
+target = {css = "input[type=file]"}
+file = "your-answer.csv"
+
+[[beat]]
+id = "scored"
+purpose = "The uploaded answer gets a score"
+caption = "See every mistake, and why it's wrong"
+hold = 3.5
+[[beat.action]]
+type = "click"
+target = {role = "button", name = "Score it"}
+[[beat.expect]]
+type = "text"
+target = {css = "main h2[aria-live]"}
+contains = "wrong merges"
+
+[[beat]]
+id = "end"
+hold = 0.5

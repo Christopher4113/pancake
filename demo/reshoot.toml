@@ -1,0 +1,17 @@
+schema_version = 1
+inputs = ["your-answer.csv"]
+
+# The app must already be running (npm run dev), with an agent's Practice result saved on the Agents page.
+[[take]]
+web = "storyboard.toml"
+out = "takes/demo.mp4"
+
+[edit]
+file = "edit.toml"
+args = ["takes/demo.mp4"]
+
+# No text scanner on this computer, so every sheet is checked by eye.
+[check]
+sources = ["takes/demo-final.mp4"]
+review = "review"
+scan = false

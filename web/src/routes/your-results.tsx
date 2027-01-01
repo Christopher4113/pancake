@@ -20,7 +20,10 @@ export function YourResultsPage() {
   const error = fileError || score.error?.message;
 
   useEffect(() => {
-    if (score.data) results.current?.focus();
+    if (!score.data) return;
+    // Focusing alone would centre this tall block and hide the headline.
+    results.current?.focus({ preventScroll: true });
+    results.current?.scrollIntoView();
   }, [score.data]);
 
   const change = (value: string) => {
@@ -61,7 +64,7 @@ export function YourResultsPage() {
             <div className="mb-3 flex flex-wrap items-center gap-3">
               <Button second onClick={() => fileInput.current?.click()}>Choose a file</Button>
               <span className="text-muted-foreground">or drop it here, or paste the text below.</span>
-              <input ref={fileInput} type="file" accept=".csv,.tsv,.txt,text/csv" aria-label="Answer file" className="hidden" onChange={(e) => (read(e.target.files?.[0]), (e.target.value = ""))} />
+              <input ref={fileInput} type="file" accept=".csv,.tsv,.txt,text/csv" aria-label="Answer file" tabIndex={-1} className="sr-only" onChange={(e) => (read(e.target.files?.[0]), (e.target.value = ""))} />
             </div>
             <textarea value={text} onChange={(e) => change(e.target.value)} rows={8} spellCheck={false} aria-label="Your answer as CSV" aria-invalid={!!error} aria-describedby={error ? errorId : undefined}
               placeholder={"record_id,person_id,company_id\n101,p1,c1"}
